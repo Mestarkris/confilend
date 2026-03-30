@@ -1,0 +1,26 @@
+{
+  "name": "confilend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.0.6",
+    "@types/node": "^22.19.15",
+    "ethers": "^6.16.0",
+    "hardhat": "^3.2.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "fhevm": "^0.6.2"
+  },
+  "type": "module"
+}

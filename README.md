@@ -221,3 +221,15 @@ Built with ❤️ for the PL_Genesis Hackathon · Zama Bounty Track
 ## 📄 License
 
 MIT
+
+---
+
+## 📡 Deployed Contracts — Sepolia Testnet
+
+| Contract | Address |
+|---|---|
+| ConfidentialToken | [0xec3136dF0443c9BC8A7ac61b28f7F35b32be7da9](https://sepolia.etherscan.io/address/0xec3136dF0443c9BC8A7ac61b28f7F35b32be7da9) |
+| ConfiLend | [0x2bFbd63FbbaC6B944A30b4Dd596F91A1A0200fd1](https://sepolia.etherscan.io/address/0x2bFbd63FbbaC6B944A30b4Dd596F91A1A0200fd1) |
+
+> Network: Ethereum Sepolia Testnet (ChainID: 11155111)
+> Deployed: March 2026

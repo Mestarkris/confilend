@@ -10,11 +10,11 @@ const config: HardhatUserConfig = {
     },
   },
   networks: {
-    zama: {
+    sepolia: {
       type: "http",
       chainType: "l1",
-      url: "https://devnet.zama.ai/",
-      accounts: ["0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"],
+      url: "https://ethereum-sepolia-rpc.publicnode.com",
+      accounts: ["0xd43287b7053066c83d5e791082a34efcac829d7a939101ffc68b58cd771c4f3e"],
     },
   },
 };

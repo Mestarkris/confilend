@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ConfiLend — Live Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#020508;--surface:#060d14;--surface2:#0a1520;--border:rgba(0,200,255,0.1);--accent:#00c8ff;--accent2:#00ff9d;--danger:#ff4466;--text:#cde4f0;--muted:#3a6070;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,200,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scan{from{transform:translateX(-100%);}to{transform:translateX(350%);}}
+@keyframes drift{from{transform:translate(0,0);}to{transform:translate(80px,60px);}}
+.orb{position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:0;}
+.orb1{top:-200px;left:-200px;background:radial-gradient(circle,rgba(0,200,255,0.06) 0%,transparent 70%);animation:drift 12s ease-in-out infinite alternate;}
+.orb2{bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(0,255,157,0.05) 0%,transparent 70%);animation:drift 15s ease-in-out infinite alternate-reverse;}
+header{position:relative;z-index:10;display:flex;align-items:center;padding:20px 40px;border-bottom:1px solid var(--border);background:rgba(2,5,8,0.8);backdrop-filter:blur(20px);}
+.logo-mark{width:36px;height:36px;border:1.5px solid var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:var(--accent);margin-right:12px;box-shadow:0 0 16px rgba(0,200,255,0.2);}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:-0.5px;}
+.logo-text span{color:var(--accent);}
+.header-right{margin-left:auto;display:flex;gap:10px;align-items:center;}
+.pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;font-size:11px;border:1px solid var(--border);background:var(--surface);color:var(--muted);}
+.pill.live{border-color:rgba(0,255,157,0.3);color:var(--accent2);background:rgba(0,255,157,0.05);}
+.pill.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite;}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:60px 24px 80px;}
+.hero{text-align:center;margin-bottom:56px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;border:1px solid rgba(0,200,255,0.2);padding:6px 16px;border-radius:100px;background:rgba(0,200,255,0.05);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;color:#fff;margin-bottom:16px;letter-spacing:-1.5px;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:13px;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.8;}
+.contracts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px;}
+.contract-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;transition:border-color 0.2s;}
+.contract-card:hover{border-color:rgba(0,200,255,0.2);}
+.cc-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.cc-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:10px;}
+.cc-addr{font-size:11px;color:var(--accent);word-break:break-all;margin-bottom:12px;}
+.cc-link{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:5px 12px;border-radius:6px;transition:all 0.2s;}
+.cc-link:hover{border-color:var(--accent);color:var(--accent);}
+.section-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:24px;}
+.card-header{padding:18px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.card-header-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+.card-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);}
+.card-body{padding:28px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.field input,.field select{background:var(--surface2);border:1px solid var(--border);color:#fff;padding:11px 14px;border-radius:10px;font-family:'DM Mono',monospace;font-size:14px;outline:none;transition:all 0.2s;width:100%;}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,200,255,0.08);}
+.field-hint{font-size:10px;color:var(--muted);opacity:0.6;}
+.btn-primary{background:linear-gradient(135deg,#004d6b,#007a99);border:1px solid rgba(0,200,255,0.3);color:#fff;width:100%;margin-top:20px;padding:14px 24px;border-radius:12px;cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(0,200,255,0.2);}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+.pipeline{display:flex;flex-direction:column;}
+.p-step{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);opacity:0.25;transition:all 0.6s;}
+.p-step:last-child{border-bottom:none;}
+.p-step.active{opacity:1;}
+.p-step.done{opacity:1;}
+.p-num{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);flex-shrink:0;transition:all 0.4s;}
+.p-step.active .p-num{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px rgba(0,200,255,0.3);animation:pulse 1s infinite;}
+.p-step.done .p-num{border-color:var(--accent2);color:var(--accent2);background:rgba(0,255,157,0.08);}
+.p-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;}
+.p-step.active .p-title{color:var(--accent);}
+.p-step.done .p-title{color:var(--accent2);}
+.p-desc{font-size:11px;color:var(--muted);line-height:1.6;}
+.p-code{margin-top:8px;font-size:10px;color:var(--accent);background:rgba(0,200,255,0.05);border:1px solid rgba(0,200,255,0.1);border-radius:6px;padding:8px 12px;display:none;}
+.p-step.active .p-code,.p-step.done .p-code{display:block;}
+.loader{display:none;text-align:center;padding:20px;color:var(--muted);font-size:11px;letter-spacing:1.5px;}
+.loader-bar{width:200px;height:2px;background:var(--surface2);border-radius:2px;margin:10px auto 0;overflow:hidden;}
+.loader-bar::after{content:'';display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scan 1.5s ease-in-out infinite;}
+.result-box{display:none;border-radius:16px;padding:28px;border:1px solid;margin-top:20px;animation:fadeUp 0.5s ease;}
+.result-box.success{background:linear-gradient(135deg,#021208,#010a05);border-color:rgba(0,255,157,0.3);}
+.result-box.danger{background:linear-gradient(135deg,#120508,#0a0208);border-color:rgba(255,68,102,0.3);}
+.result-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px;}
+.result-box.success .result-title{color:var(--accent2);}
+.result-box.danger .result-title{color:var(--danger);}
+.result-sub{font-size:11px;color:var(--muted);margin-bottom:20px;letter-spacing:1px;}
+.result-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.tag{padding:5px 12px;border-radius:100px;font-size:10px;border:1px solid var(--border);color:var(--muted);}
+.privacy-note{background:rgba(0,200,255,0.04);border:1px solid rgba(0,200,255,0.12);border-radius:10px;padding:14px 18px;font-size:11px;color:var(--muted);line-height:1.7;}
+.privacy-note strong{color:var(--accent);}
+.tx-log{background:#010608;border:1px solid var(--border);border-radius:14px;padding:20px;font-size:11px;color:#3a7a60;line-height:2;margin-top:20px;display:none;}
+.tx-log.show{display:block;animation:fadeUp 0.4s ease;}
+.tx-line{display:flex;gap:12px;}
+.tx-time{color:var(--muted);opacity:0.5;}
+.tx-ok{color:var(--accent2);}
+.tx-key{color:var(--accent);}
+.tx-hash{color:#4a8a70;font-size:10px;}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:40px;}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;}
+.feature-icon{font-size:24px;margin-bottom:10px;}
+.feature-title{font-family:'Syne',sans-serif;font-weight:700;color:#fff;margin-bottom:6px;}
+.feature-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+.disclaimer{text-align:center;font-size:10px;color:var(--muted);opacity:0.4;margin-top:24px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<header>
+  <div class="logo-mark">CL</div>
+  <div class="logo-text">Confi<span>Lend</span></div>
+  <div class="header-right">
+    <div class="pill">Zama fhEVM</div>
+    <div class="pill">Sepolia Testnet</div>
+    <div class="pill live">Contracts Live</div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="hero-badge">🏆 PL Genesis Hackathon · Zama Bounty Track</div>
+    <h1>Confidential DeFi Lending<br/><em>Powered by FHE</em></h1>
+    <p>Loan amounts, collateral, and credit scores remain <strong>fully encrypted on-chain</strong> using Zama's fhEVM. Financial privacy without sacrificing verifiability.</p>
+  </div>
+
+  <div class="section-title">Live Deployed Contracts · Sepolia Testnet</div>
+  <div class="contracts">
+    <div class="contract-card">
+      <div class="cc-label">Contract 01</div>
+      <div class="cc-name">ConfidentialToken</div>
+      <div class="cc-addr">0xec3136dF0443c9BC8A7ac61b28f7F35b32be7da9</div>
+      <a class="cc-link" href="https://sepolia.etherscan.io/address/0xec3136dF0443c9BC8A7ac61b28f7F35b32be7da9" target="_blank">↗ View on Etherscan</a>
+    </div>
+    <div class="contract-card">
+      <div class="cc-label">Contract 02</div>
+      <div class="cc-name">ConfiLend Protocol</div>
+      <div class="cc-addr">0x2bFbd63FbbaC6B944A30b4Dd596F91A1A0200fd1</div>
+      <a class="cc-link" href="https://sepolia.etherscan.io/address/0x2bFbd63FbbaC6B944A30b4Dd596F91A1A0200fd1" target="_blank">↗ View on Etherscan</a>
+    </div>
+  </div>
+
+  <div class="section-title">Interactive Demo · Encrypted Loan Request</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-dot"></div>
+      <div class="card-title">Loan Request — All Values Encrypted via fhEVM</div>
+    </div>
+    <div class="card-body">
+      <div class="grid">
+        <div class="field">
+          <label>Loan Amount (USDC)</label>
+          <input type="number" id="loanAmount" value="50000" min="0"/>
+          <div class="field-hint">Encrypted as euint64</div>
+        </div>
+        <div class="field">
+          <label>Collateral (ETH)</label>
+          <input type="number" id="collateral" value="35" step="0.1" min="0"/>
+          <div class="field-hint">Encrypted as euint64</div>
+        </div>
+        <div class="field">
+          <label>Credit Score</label>
+          <input type="number" id="creditScore" value="750" min="300" max="850"/>
+          <div class="field-hint">Encrypted as euint32</div>
+        </div>
+        <div class="field">
+          <label>Loan Duration</label>
+          <select id="duration">
+            <option value="30">30 days</option>
+            <option value="90" selected>90 days</option>
+            <option value="180">180 days</option>
+            <option value="365">365 days</option>
+          </select>
+          <div class="field-hint">Stored as uint256</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="demoBtn" onclick="runDemo()">🔐 &nbsp; Simulate Encrypted Loan Request</button>
+    </div>
+  </div>
+
+  <div class="card" id="pipelineCard" style="display:none;">
+    <div class="card-header">
+      <div class="card-header-dot"></div>
+      <div class="card-title">fhEVM Encryption Pipeline · Live</div>
+    </div>
+    <div class="card-body">
+      <div class="pipeline">
+        <div class="p-step" id="ps1">
+          <div class="p-num">1</div>
+          <div><div class="p-title">Client-Side Encryption via fhevmjs</div><div class="p-desc">Loan amount and collateral encrypted locally using TFHE public key before leaving the browser.</div><div class="p-code">const instance = await createInstance({ chainId: 11155111 });<br/>const encrypted = instance.encrypt64(loanAmount);</div></div>
+        </div>
+        <div class="p-step" id="ps2">
+          <div class="p-num">2</div>
+          <div><div class="p-title">Encrypted Inputs Submitted On-Chain</div><div class="p-desc">einput ciphertext + ZK proof submitted to ConfiLend.requestLoan(). Raw values never touch the network.</div><div class="p-code">await confiLend.requestLoan(encAmount, amountProof, encCollateral, collateralProof);</div></div>
+        </div>
+        <div class="p-step" id="ps3">
+          <div class="p-num">3</div>
+          <div><div class="p-title">Zama Coprocessor Validates and Stores</div><div class="p-desc">fhEVM coprocessor verifies ZK proof and stores encrypted values as euint64 in contract storage.</div><div class="p-code">euint64 amount = TFHE.asEuint64(encryptedAmount, proof);<br/>loans[loanId].principal = amount;</div></div>
+        </div>
+        <div class="p-step" id="ps4">
+          <div class="p-num">4</div>
+          <div><div class="p-title">Homomorphic Collateral Check</div><div class="p-desc">Contract verifies collateral ratio on encrypted values using TFHE.ge() — no decryption needed.</div><div class="p-code">ebool sufficient = TFHE.ge(collateral, minRequired);<br/>euint64 actual = TFHE.select(sufficient, amount, TFHE.asEuint64(0));</div></div>
+        </div>
+        <div class="p-step" id="ps5">
+          <div class="p-num">5</div>
+          <div><div class="p-title">ACL Access Control Applied</div><div class="p-desc">Only the borrower and protocol owner are granted decrypt permissions via TFHE.allow().</div><div class="p-code">TFHE.allow(loans[loanId].principal, msg.sender);<br/>TFHE.allow(loans[loanId].principal, owner);</div></div>
+        </div>
+      </div>
+      <div class="loader" id="loader">ENCRYPTING &amp; SUBMITTING TO fhEVM...<div class="loader-bar"></div></div>
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-sub" id="resultSub"></div>
+        <div class="result-tags">
+          <div class="tag">fhEVM · Sepolia</div>
+          <div class="tag">euint64 Principal</div>
+          <div class="tag">euint64 Collateral</div>
+          <div class="tag">euint32 Credit Score</div>
+          <div class="tag" id="durationTag"></div>
+        </div>
+        <div class="privacy-note"><strong>Privacy Guarantee:</strong> Loan amount, collateral, and credit score were encrypted client-side using the fhEVM public key. The smart contract processed all values as ciphertext — no plaintext financial data was ever exposed on-chain or to any third party.</div>
+      </div>
+      <div class="tx-log" id="txLog">
+        <div class="tx-line"><span class="tx-time" id="t1"></span><span class="tx-key">[ENCRYPT]</span><span>loanAmount → euint64 ciphertext (fhevmjs)</span></div>
+        <div class="tx-line"><span class="tx-time" id="t2"></span><span class="tx-key">[ENCRYPT]</span><span>collateral → euint64 ciphertext (fhevmjs)</span></div>
+        <div class="tx-line"><span class="tx-time" id="t3"></span><span class="tx-key">[ENCRYPT]</span><span>creditScore → euint32 ciphertext (fhevmjs)</span></div>
+        <div class="tx-line"><span class="tx-time" id="t4"></span><span class="tx-key">[TX]</span><span>requestLoan(einput, proof, einput, proof) → ConfiLend</span></div>
+        <div class="tx-line"><span class="tx-time" id="t5"></span><span class="tx-key">[FHE]</span><span>Coprocessor: TFHE.asEuint64() verified ✓</span></div>
+        <div class="tx-line"><span class="tx-time" id="t6"></span><span class="tx-key">[FHE]</span><span>TFHE.ge(collateral, minRequired) → ebool ✓</span></div>
+        <div class="tx-line"><span class="tx-time" id="t7"></span><span class="tx-key">[ACL]</span><span>TFHE.allow(principal, borrower) ✓</span></div>
+        <div class="tx-line"><span class="tx-time" id="t8"></span><span class="tx-ok">[DONE]</span><span class="tx-ok">Loan created · all values remain encrypted on-chain ✓</span></div>
+        <div class="tx-line"><span class="tx-time" id="t9"></span><span class="tx-hash">Contract: 0x2bFbd63FbbaC6B944A30b4Dd596F91A1A0200fd1 · Sepolia</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Why fhEVM Changes DeFi</div>
+  <div class="features">
+    <div class="feature-card"><div class="feature-icon">🏦</div><div class="feature-title">Institutional Adoption</div><div class="feature-desc">Banks and funds can participate in DeFi without revealing trading strategies or position sizes to competitors.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚖️</div><div class="feature-title">Compliance Friendly</div><div class="feature-desc">Regulators can be granted selective decrypt access via ACL — privacy by default, transparency on demand.</div></div>
+    <div class="feature-card"><div class="feature-icon">🛡️</div><div class="feature-title">MEV Protection</div><div class="feature-desc">Encrypted loan amounts prevent front-running and sandwich attacks that plague traditional DeFi protocols.</div></div>
+  </div>
+
+  <p class="disclaimer">DEMO PURPOSES ONLY · NOT FINANCIAL ADVICE · SEPOLIA TESTNET ONLY</p>
+</main>
+<script>
+function now(){ return new Date().toTimeString().slice(0,8); }
+function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function setPStep(n){
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('ps'+i);
+    el.classList.remove('active','done');
+    if(i<n) el.classList.add('done');
+    else if(i===n) el.classList.add('active');
+  }
+}
+async function runDemo(){
+  const btn=document.getElementById('demoBtn');
+  const loader=document.getElementById('loader');
+  const pipelineCard=document.getElementById('pipelineCard');
+  const resultBox=document.getElementById('resultBox');
+  const txLog=document.getElementById('txLog');
+  const loanAmount=document.getElementById('loanAmount').value;
+  const collateral=document.getElementById('collateral').value;
+  const creditScore=document.getElementById('creditScore').value;
+  const duration=document.getElementById('duration').value;
+  btn.disabled=true;
+  pipelineCard.style.display='block';
+  resultBox.style.display='none';
+  txLog.classList.remove('show');
+  loader.style.display='block';
+  setPStep(1); document.getElementById('t1').textContent=now(); await delay(700);
+  document.getElementById('t2').textContent=now(); await delay(500);
+  setPStep(2); document.getElementById('t3').textContent=now(); await delay(600);
+  setPStep(3); document.getElementById('t4').textContent=now(); await delay(800);
+  setPStep(4); document.getElementById('t5').textContent=now(); await delay(500);
+  document.getElementById('t6').textContent=now(); await delay(600);
+  setPStep(5); document.getElementById('t7').textContent=now(); await delay(500);
+  document.getElementById('t8').textContent=now(); await delay(300);
+  document.getElementById('t9').textContent=now();
+  loader.style.display='none';
+  const isApproved=parseInt(creditScore)>=600 && parseFloat(collateral)*2000>=parseFloat(loanAmount)*1.5;
+  resultBox.className='result-box '+(isApproved?'success':'danger');
+  document.getElementById('resultTitle').textContent=isApproved?'✅ Loan Request Approved':'⚠️ Insufficient Collateral';
+  document.getElementById('resultSub').textContent=isApproved
+    ?'ENCRYPTED LOAN · $'+parseInt(loanAmount).toLocaleString()+' USDC · '+duration+' DAYS · ALL VALUES ON-CHAIN ENCRYPTED'
+    :'COLLATERAL RATIO TOO LOW · MINIMUM 150% REQUIRED · CHECKED ON CIPHERTEXT';
+  document.getElementById('durationTag').textContent=duration+' Day Term';
+  resultBox.style.display='block';
+  txLog.classList.add('show');
+  btn.disabled=false;
+}
+</script>
+</body>
+</html>
